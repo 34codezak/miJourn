@@ -3,9 +3,13 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-
 from .forms import EntryForm, MultiDeleteForm, SearchForm
-from .models import Entry
+
+from django.http import HttpResponseForbidden
+from circles.permissions import can_view_entry
+from .models import Reaction, Comment, Entry
+
+
 
 # Entry view
 @login_required
@@ -111,3 +115,30 @@ def multi_delete(request):
         form = MultiDeleteForm(user=request.user)
 
     return render(request, 'entries/multi_delete.html', {'form': form})
+
+
+
+
+def toggle_reaction(request, entry_id):
+    entry = get_object_or_404(Entry, pk=entry_id)
+    if not can_view_entry(request.user, entry):
+        return HttpResponseForbidden()
+    if request.method == 'POST':
+        reaction_type = request.POST.get('reaction_type', 'like')
+        reaction, created = Reaction.objects.get_or_create(
+            user=request.user, entry=entry,
+            defaults={'reaction_type': reaction_type},
+        )
+        if not created and reaction.reaction_type == reaction_type:
+            reaction.delete()  # toggle off
+    return redirect('entry-detail', pk=entry.id)
+
+def add_comment(request, post_id):
+    post = get_object_or_404(Entry, pk=post_id)
+    if not can_view_entry(request.user, post):
+        return HttpResponseForbidden()
+    if request.method == 'POST':
+        text = request.POST.get('text', '').strip()
+        if text:
+            Comment.objects.create(author=request.user, post=post, text=text)
+    return redirect('entry-detail', pk=post.id)
