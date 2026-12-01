@@ -13,4 +13,6 @@ urlpatterns = [
     path('<int:entry_id>/delete/', views.delete_entry, name='delete_entry'),
     path('search/', views.search_entries, name='search_entries'),
     path('delete/multiple/', views.multi_delete, name='multi_delete'),
+    path('entry/<int:pk>/react/', views.toggle_reaction, name='post-react'),
+    path('entry/<int:pk>/comment/', views.add_comment, name='post-comment'),   
 ]
