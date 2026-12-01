@@ -1,0 +1,14 @@
+<div class="d-flex align-items-center gap-2 mb-3">
+    {% for code, label in post.REACTION_CHOICES %}
+    <form method="post" action="{% url 'post-react' post.pk %}" class="d-inline">
+        {% csrf_token %}
+        <input type="hidden" name="reaction_type" value="{{ code }}">
+        {% if my_reaction and my_reaction.reaction_type == code %}
+        <input type="hidden" name="toggle" value="1">
+        {% endif %}
+        <button type="submit" class="btn btn-sm {% if my_reaction and my_reaction.reaction_type == code %}btn-primary{% else %}btn-outline-secondary{% endif %}">
+            {{ label }}
+        </button>
+    </form>
+    {% endfor %}
+</div>   

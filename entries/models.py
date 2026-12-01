@@ -39,33 +39,5 @@ class Tag(models.Model):
     def __str__(self):
         return self.name
     
-# EntryReminder model
-class EntryReminder(models.Model):
-    users = models.ForeignKey(Entry, on_delete=models.CASCADE)
-    remind_at = models.DateTimeField()
-    message = models.TextField()
 
-    def __str__(self):
-        return self.message
-
-class Reaction(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    entry = models.ForeignKey(Entry, on_delete=models.CASCADE)
-    reaction_type = models.CharField(max_length=10)  
-    choices=[('like', '👍'), ('love', '❤️'), ('laugh', '😂'), ('wow', '😮'), ('sad', '😢'), ('angry', '😡')],
-    reacted_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(fields=['user', 'entry'], name='one_reaction_per_user_entry')
-        ]
-
-class Comment(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    entry = models.ForeignKey(Entry, on_delete=models.CASCADE)
-    content = models.TextField()
-    commented_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ['commented_at']
 

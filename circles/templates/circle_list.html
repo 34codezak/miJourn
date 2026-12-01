@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="journal-paper w3-padding-large" style="overflow:hidden;">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <h2 class="text-primary" style="margin-top:0;">
+        <i class="fas fa-users w3-margin-right"></i>My Circles
+    </h2>
+
+    {% if circles %}
+    <ul class="w3-ul" style="margin:0;">
+        {% for circle in circles %}
+        <li class="entry-item w3-padding-16">
+            <a href="{% url 'circles:circle-detail' circle.pk %}"
+               style="text-decoration:none; color:inherit;">
+                <span class="w3-large">{{ circle.name }}</span><br>
+                <span class="w3-text-grey journal-date">
+                    {{ circle.members.count }} member{{ circle.members.count|pluralize }}
+                    {% if circle.description %} · {{ circle.description|truncatewords:10 }}{% endif %}
+                </span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="w3-padding-48 w3-center">
+        <i class="fas fa-users text-primary" style="font-size:48px;"></i>
+        <p class="w3-large text-secondary">You haven't joined any circles yet</p>
+        <a href="{% url 'circles:circle-create' %}" class="w3-button journal-btn w3-round" style="margin-top:15px;">
+            <i class="fas fa-plus w3-margin-right"></i>Create a Circle
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}   

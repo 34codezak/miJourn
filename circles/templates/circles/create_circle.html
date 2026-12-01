@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Create Circle – ThoughtFlow{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Create a Circle</h4>
+                <p class="text-muted small mb-0">A private group of up to 3 friends.</p>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100">Create Circle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}   
+
+

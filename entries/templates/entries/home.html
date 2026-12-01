@@ -1,65 +1,3 @@
-<!--
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-            <!-- Header  
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="display-4 mb-0">Welcome to Your Thoughts</h1>
-                <a href="{% url 'entries:view_all_entries' %}" class="btn btn-primary btn-lg">
-                    <i class="fas fa-plus me-2"></i>View All Entries
-                </a>
-            </div>
-
-            <!-- User Information and Logout  
-             <div class="alert alert-info" role="alert">
-                Logged in as: {{ user.username }}
-                <h2>Hi, {{ user.username }} </h2>
-                <a href="{% url 'user:logout' %}" class="btn btn-primary">
-                    <i class="fas fa-sign-out-alt me-2"></i>Logout
-                </a>
-             </div>
-
-            <!-- Entries List  
-            <div class="card shadow-sm">
-                <div class="card-body p-0">
-                    {% if entries %}
-                    <ul class="list-group list-group-flush">
-                        {% for entry in entries %}
-                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
-                            <a href="{% url 'entries:view_entry' entry.id %}" class="text-decoration-none flex-grow-1">
-                                <h5 class="mb-1">{{ entry.title }}</h5>
-                                <small class="text-muted">{{ entry.created_at }}</small>
-                            </a>
-                            <span class="badge bg-light text-dark ms-3">
-                                <i class="fas fa-chevron-right"></i>
-                            </span>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                    {% else %}
-                    <div class="text-center p-5">
-                        <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
-                        <p class="lead text-muted">No entries yet</p>
-                        <a href="{% url 'entries:create_entry' %}" class="btn btn-primary">
-                            <i class="fas fa-plus me-2"></i>Create Your First Entry
-                        </a>
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Bootstrap JS and Font Awesome (add to your base template)  
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
--->
-
-<!--
-w3.css
--->
 <!DOCTYPE html>
 <html>
 <head>
@@ -69,7 +7,6 @@ w3.css
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
-        /* Journal-themed styling */
         body {
             background: 
                 url('https://images.unsplash.com/photo-1601662528567-526cd06f6582?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80');
@@ -81,7 +18,6 @@ w3.css
             color: #3c2f23;
         }
 
-        /* Journal paper effect for content */
         .journal-paper {
             background: rgba(249, 245, 237, 0.92);
             border-radius: 4px;
@@ -100,7 +36,6 @@ w3.css
             background: rgba(180, 160, 120, 0.3);
         }
 
-        /* Journal lines for entry items */
         .journal-lines {
             background-image: repeating-linear-gradient(
                 transparent 0px,
@@ -111,7 +46,6 @@ w3.css
             padding-left: 50px !important;
         }
 
-        /* Header styling */
         .journal-header {
             border-bottom: 1px solid #d9c7a6;
             padding-bottom: 15px;
@@ -129,7 +63,6 @@ w3.css
             background: linear-gradient(to right, transparent 0%, #d9c7a6 20%, #d9c7a6 80%, transparent 100%);
         }
 
-        /* Custom text colors */
         .text-primary {
             color: #8b5a2b !important;
         }
@@ -138,7 +71,6 @@ w3.css
             color: #6b4c2a !important;
         }
 
-        /* Button styling */
         .journal-btn {
             background: rgba(222, 208, 182, 0.7);
             border: 1px solid #c5ab87;
@@ -154,7 +86,6 @@ w3.css
             color: #4a3519;
         }
 
-        /* Entry items */
         .entry-item {
             border-bottom: 1px solid rgba(197, 171, 135, 0.3) !important;
             transition: all 0.2s;
@@ -165,7 +96,6 @@ w3.css
             background: rgba(222, 208, 182, 0.3) !important;
         }
 
-        /* Decorative elements */
         .journal-date {
             font-style: italic;
             color: #8b7d6b;
@@ -175,7 +105,6 @@ w3.css
             color: #8b5a2b;
         }
 
-        /* Decorative corner elements */
         .corner {
             position: absolute;
             width: 15px;
@@ -185,44 +114,130 @@ w3.css
             border-width: 0;
         }
 
-        .corner-tl {
-            top: 10px;
-            left: 10px;
-            border-top-width: 1px;
-            border-left-width: 1px;
+        .corner-tl { top: 10px; left: 10px; border-top-width: 1px; border-left-width: 1px; }
+        .corner-tr { top: 10px; right: 10px; border-top-width: 1px; border-right-width: 1px; }
+        .corner-bl { bottom: 10px; left: 10px; border-bottom-width: 1px; border-left-width: 1px; }
+        .corner-br { bottom: 10px; right: 10px; border-bottom-width: 1px; border-right-width: 1px; }
+
+        /* ── Navigation Bar ── */
+        .journal-nav {
+            background: rgba(249, 245, 237, 0.95);
+            border: 1px solid #d9c7a6;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            overflow: hidden;
         }
 
-        .corner-tr {
-            top: 10px;
-            right: 10px;
-            border-top-width: 1px;
-            border-right-width: 1px;
+        .journal-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
         }
 
-        .corner-bl {
-            bottom: 10px;
-            left: 10px;
-            border-bottom-width: 1px;
-            border-left-width: 1px;
+        .journal-nav li {
+            position: relative;
         }
 
-        .corner-br {
-            bottom: 10px;
-            right: 10px;
-            border-bottom-width: 1px;
-            border-right-width: 1px;
+        .journal-nav a {
+            display: block;
+            padding: 12px 18px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.95rem;
+            color: #5c4323;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .journal-nav a:hover,
+        .journal-nav a.active {
+            background: rgba(222, 208, 182, 0.5);
+            border-bottom-color: #8b5a2b;
+            color: #4a3519;
+        }
+
+        .journal-nav a i {
+            margin-right: 6px;
+            color: #8b5a2b;
+        }
+
+        /* Dropdown for Circles */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown .dropdown-toggle::after {
+            content: "\f107";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.7em;
+            margin-left: 6px;
+        }
+
+        .nav-dropdown .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 180px;
+            background: rgba(249, 245, 237, 0.98);
+            border: 1px solid #d9c7a6;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-dropdown .dropdown-menu a {
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(197, 171, 135, 0.2);
+            border-left: 3px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .nav-dropdown .dropdown-menu a:hover {
+            border-left-color: #8b5a2b;
+            background: rgba(222, 208, 182, 0.4);
+        }
+
+        .nav-dropdown .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .journal-nav ul {
+                flex-direction: column;
+            }
+            .journal-nav a {
+                border-bottom: 1px solid rgba(197, 171, 135, 0.2);
+            }
+            .nav-dropdown .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: rgba(249, 245, 237, 0.5);
+            }
         }
     </style>
 </head>
 <body class="w3-padding-32">
     <div class="w3-container" style="max-width:800px; margin:auto;">
+
         <!-- Header -->
         <div class="w3-row w3-margin-bottom journal-paper w3-padding-large">
             <div class="corner corner-tl"></div>
             <div class="corner corner-tr"></div>
             <div class="corner corner-bl"></div>
             <div class="corner corner-br"></div>
-            
+
             <div class="w3-col s8 m9 w3-left-align">
                 <h1 class="w3-xxlarge text-primary" style="font-family: 'Crimson Pro', serif; margin-bottom: 5px;">
                     <b><i class="fas fa-book-open w3-margin-right"></i>ThoughtFlow Journal</b>
@@ -236,19 +251,51 @@ w3.css
             </div>
         </div>
 
+        <!-- ═══════════ NAVIGATION BAR ═══════════ -->
+<nav class="journal-nav">
+    <ul>
+        <li>
+            <a href="{% url 'user:home' %}" class="active">
+                <i class="fas fa-home"></i>Home
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'entries:view_all_entries' %}">
+                <i class="fas fa-feather-alt"></i>Entries
+            </a>
+        </li>
+        <li class="nav-dropdown">
+            <a href="{% url 'circles:circle-list' %}" class="dropdown-toggle">
+                <i class="fas fa-users"></i>Circles
+            </a>
+            <div class="dropdown-menu">
+            <a href="{% url 'circles:circle-list' %}">
+                <i class="fas fa-list"></i>My Circles
+            </a>
+            <a href="{% url 'circles:circle-create' %}">
+                <i class="fas fa-plus"></i>Create Circle
+            </a>
+            </div>
+    </li>   
+        <li>
+            <a href="{% url 'user:logout' %}">
+                <i class="fas fa-sign-out-alt"></i>Logout
+            </a>
+        </li>
+    </ul>
+</nav>
+<!-- ═══════════ END NAVIGATION ═══════════ -->   
+
         <!-- User Info -->
         <div class="journal-paper w3-padding-large w3-margin-bottom">
             <div class="corner corner-tl"></div>
             <div class="corner corner-tr"></div>
             <div class="corner corner-bl"></div>
             <div class="corner corner-br"></div>
-            
+
             <div class="w3-left-align journal-lines">
                 <h2 class="text-primary" style="margin-top: 0;">Welcome, <b>{{ user.username }}</b></h2>
                 <p class="journal-date">Today is {% now "F j, Y" %}</p>
-                <a href="{% url 'user:logout' %}" class="w3-button journal-btn w3-round">
-                    <i class="fas fa-sign-out-alt w3-margin-right"></i>Logout
-                </a>
             </div>
         </div>
 
@@ -258,7 +305,7 @@ w3.css
             <div class="corner corner-tr"></div>
             <div class="corner corner-bl"></div>
             <div class="corner corner-br"></div>
-            
+
             {% if entries %}
             <ul class="w3-ul w3-hoverable" style="margin:0;">
                 {% for entry in entries %}
@@ -288,4 +335,4 @@ w3.css
         </div>
     </div>
 </body>
-</html>
+</html>   

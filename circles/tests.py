@@ -4,8 +4,8 @@ from django.utils import timezone
 from datetime import timedelta
 
 from .models import Circle, CircleMembership
-from .permissions import can_view_entry, is_circle_member
-from entries.models import Entry, Reaction, Comment
+from .permissions import can_view_post, is_circle_member
+from entries.models import Post, Reaction, Comment
 
 User = get_user_model()
 
@@ -75,7 +75,7 @@ class CircleVeiwTest(TestCase):
         resp = self.client.get(f'/circles/{circle.pk}/')
         self.assertEqual(resp.status_code, 200)
 
-class CanViewEntryTest(TestCase):
+class CanViewPostTest(TestCase):
     """Core privacy logic — critical tests in the app."""
 
     def setUp(self):
@@ -86,37 +86,37 @@ class CanViewEntryTest(TestCase):
         self.circle.add_member(self.owner)
         self.circle.add_member(self.friend)
 
-    def test_private_entry_only_author(self):
-        entry = Entry.objects.create(
+    def test_private_post_only_author(self):
+        post = Post.objects.create(
             author=self.owner, content='secret', visibility='private', circle=self.circle
         )
-        self.assertTrue(can_view_entry(self.owner, entry))
-        self.assertFalse(can_view_entry(self.friend, entry))
-        self.assertFalse(can_view_entry(self.outsider, entry))
+        self.assertTrue(can_view_post(self.owner, post))
+        self.assertFalse(can_view_post(self.friend, post))
+        self.assertFalse(can_view_post(self.outsider, post))
 
-    def test_group_entry_visible_to_members(self):
-        entry = Entry.objects.create(
+    def test_group_post_visible_to_members(self):
+        post = Post.objects.create(
             author=self.owner, content='hello', visibility='group', circle=self.circle
         )
-        self.assertTrue(can_view_entry(self.owner, entry))
-        self.assertTrue(can_view_entry(self.friend, entry))
-        self.assertFalse(can_view_entry(self.outsider, entry))
+        self.assertTrue(can_view_post(self.owner, post))
+        self.assertTrue(can_view_post(self.friend, post))
+        self.assertFalse(can_view_post(self.outsider, post))
 
-    def test_expired_entry_hidden_from_everyone(self):
-        entry = Entry.objects.create(
+    def test_expired_post_hidden_from_everyone(self):
+        post = Post.objects.create(
             author=self.owner, content='old', visibility='group',
             circle=self.circle,
             expires_at=timezone.now() - timedelta(hours=1),
         )
-        self.assertFalse(can_view_entry(self.owner, entry))
-        self.assertFalse(can_view_entry(self.friend, entry))
+        self.assertFalse(can_view_post(self.owner, post))
+        self.assertFalse(can_view_post(self.friend, post))
 
-    def test_no_circle_entry_only_author(self):
-        entry = Entry.objects.create(
+    def test_no_circle_post_only_author(self):
+        post = Post.objects.create(
             author=self.owner, content='solo', visibility='group', circle=None
         )
-        self.assertTrue(can_view_entry(self.owner, entry))
-        self.assertFalse(can_view_entry(self.friend, entry))
+        self.assertTrue(can_view_post(self.owner, post))
+        self.assertFalse(can_view_post(self.friend, post))
 
 class ReactionTest(TestCase):
     def setUp(self):
@@ -125,14 +125,14 @@ class ReactionTest(TestCase):
         self.circle = Circle.objects.create(name='C', owner=self.owner)
         self.circle.add_member(self.owner)
         self.circle.add_member(self.friend)
-        self.entry = Entry.objects.create(
+        self.post = Post.objects.create(
             author=self.owner, content='hi', visibility='group', circle=self.circle
         )
         self.client = Client()
 
     def test_add_reaction(self):
         self.client.login(username='bob', password='pass123')
-        self.client.entry(f'/entries/{self.entry.pk}/react/', {'reaction_type': 'love'})
+        self.client.entry(f'/posts/{self.post.pk}/react/', {'reaction_type': 'love'})
         self.assertTrue(
             Reaction.objects.filter(user=self.friend, entry=self.entry, reaction_type='love').exists()
         )
@@ -158,7 +158,7 @@ class CommentTest(TestCase):
         self.circle = Circle.objects.create(name='C', owner=self.owner)
         self.circle.add_member(self.owner)
         self.circle.add_member(self.friend)
-        self.entry = Entry.objects.create(
+        self.entry = Post.objects.create(
             author=self.owner, content='hi', visibility='group', circle=self.circle
         )
         self.client = Client()

@@ -24,4 +24,5 @@ urlpatterns = [
     path('', include('entries.urls', namespace='entries')),
     path('', include('user.urls', namespace='user')),
     path('social-auth/', include('social_django.urls', namespace='social')),
+    path('', include('circles.urls', namespace='circles')),
 ]
